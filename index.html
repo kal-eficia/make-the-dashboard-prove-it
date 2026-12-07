@@ -1,0 +1,256 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Make the Dashboard Prove It</title>
+
+<meta name="description" content="How a teacher and Claude turned one class test into an honest, evidence-based view of where students are heading, by refusing a number that looked too good.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a case study a teacher reads on a phone and shares with colleagues
+   IDEA a federation-style season report: a colour band with the finding, then evidence in ruled panels
+   PICTURE the "honesty staircase": class average falling from 85% to 80% to 67% as each correction lands, with the grade-A line
+   COLOUR sky #4fb3e8 band, white, ink #10223a, orange #ff7a1a for the one point that matters; night #0b1726
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: band with title left, staircase right; then full-width sections. phone: title, staircase, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--mut:light-dark(#4a5d73,#9fb4c8);--sky:light-dark(#4fb3e8,#2a7fb3);--skyd:light-dark(#d9effb,#12304a);--org:#ff7a1a;--rule:light-dark(#dbe5ee,#21384f);--panel:light-dark(#f4f8fb,#102236);--bandink:light-dark(#0b1a2e,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sky);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,72px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-size:15px;font-weight:600;margin-bottom:14px;opacity:.85}
+.lede{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:46ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Outfit,sans-serif;letter-spacing:-.02em}
+.figs span{font-size:14px;display:block;margin-top:6px;line-height:1.35}
+.stair{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px 22px 16px}
+.stair h3{font-size:17px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:13px;color:var(--mut)}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.timeline{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.timeline li:last-child{border-bottom:1px solid var(--rule)}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--skyd);color:var(--ink);display:grid;place-items:center;font:600 14px Outfit,sans-serif}
+.timeline li.turn .dot{background:var(--org);color:#fff}
+.timeline q{display:block;font-weight:600;quotes:"\201C" "\201D"}
+.timeline small{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.quote{border-left:4px solid var(--org);padding:6px 0 6px 18px;font:600 clamp(20px,2.4vw,26px)/1.3 Outfit,sans-serif;letter-spacing:-.01em;margin:6px 0 18px;max-width:34ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:10px}
+.step{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.alt .step{background:var(--bg)}
+.step .n{font:700 34px/1 Outfit,sans-serif;color:var(--sky);display:block;margin-bottom:8px}
+.step p{font-size:15px;margin:0}
+.step .k{display:block;margin-top:10px;font:600 15px Outfit,sans-serif}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
+.bar.hot i{background:var(--org)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:24px}
+.shot{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#0b1726;margin:0}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:#b8c7d6;padding:10px 14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:8px}
+.rules div{border-top:1px solid var(--rule);padding:14px 0}
+.rules b{font-family:Outfit,sans-serif;font-weight:600;font-size:18px;display:block;margin-bottom:4px}
+.rules p{font-size:15px;margin:0}
+.oops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.oops div{border:1px solid var(--rule);border-radius:12px;padding:18px;background:var(--bg)}
+.oops b{display:block;font-family:Outfit,sans-serif;font-size:18px;margin-bottom:6px}
+footer{border-top:1px solid var(--rule)}
+footer p{font-size:14px;color:var(--mut);max-width:90ch}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar{grid-template-columns:6em minmax(0,1fr) 3em}}
+svg text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+</style></head><body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<div class="kick">A case study in teaching with Claude · Year 10 ICT · December 2026</div>
+<h1>Make the dashboard prove it</h1>
+<p class="lede">One evening, one class test and a dashboard that said almost everyone was heading for an A. The teacher didn't believe it. This is how we made the numbers earn their place, and what it changed about how the class is taught.</p>
+<div class="figs">
+<div><b>17</b><span>marks taken off when every answer was re-marked to the exam board's rules</span></div>
+<div><b>64%</b><span>of a real exam paper covered by what had been taught so far</span></div>
+<div><b>28 → 10</b><span>marks: how much the 2028 range narrows as evidence arrives</span></div>
+</div>
+</div>
+<div class="stair">
+<h3>The class average, as each correction lands</h3>
+<p class="note" style="margin:0 0 4px">Average share of marks for a class of six. The last bar is the projected mark on a full, real theory paper; the dashed line is where grade A starts on that paper.</p>
+<div class="fig" id="stair" role="img" aria-label="Class average falls from 85% on our marking to 80% after re-marking, then to 67% on a projected real paper, still above the grade A line at 51%"></div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>The evening, prompt by prompt</h2>
+<p>Every step below started with a short message from the teacher. The orange ones changed the direction of the work.</p>
+<ol class="timeline" id="tl"></ol>
+</div>
+<div style="position:sticky;top:20px">
+<h2>The turning point</h2>
+<p class="quote">“Are we being too generous with the working at?”</p>
+<p>The first projection came out five A grades and one A*. It looked impressive and it was wrong. Our own test was easier than a real exam paper, the topics were freshly taught, and homework is done with notes open.</p>
+<p class="quote">“I can't run them through more assessments. You need to find a reliable calculation method.”</p>
+<p>No new tests for the students. So the method had to squeeze honest evidence out of work that already existed, and say clearly how sure it could be.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>The method: seven steps, no extra tests</h2>
+<p>Each step replaced a guess with something measured. The full method is visible inside the dashboard, beside the numbers it produces.</p>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>The real gap wasn't knowledge</h2>
+<p>Tagging every question by its command word showed where the marks went. The class knew the content. What cost them marks was turning it into a reason: the "explain" questions.</p>
+<div class="bars" id="cw"></div>
+<p class="note" style="margin-top:10px">Share of marks gained by question type, girls' class, autumn test.</p>
+</div>
+<div>
+<h2>And it's where everyone struggles</h2>
+<p>Five years of the exam board's own reports say the same thing worldwide: explain and evaluate questions are the hardest to score on. Recall is the easiest.</p>
+<div class="bars" id="world"></div>
+<p class="note" style="margin-top:10px">How often examiners described each type of question as well answered, scored well = 1, mixed = 0.5, poorly = 0, from about 200 question verdicts, 2022 to 2026.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+<div>
+<h2>Looking ahead to 2028, honestly</h2>
+<p>The forecast keeps a student's level flat, because there is no evidence of growth yet, and lets the range widen the further ahead it looks. Each planned checkpoint re-centres the line and narrows the range.</p>
+<p>After one test, a typical student's June 2028 theory mark could sit anywhere in a band about 28 marks wide. That is the honest answer. By the final Year 11 mock it should be about 10.</p>
+<div class="fig" id="cone" style="min-height:320px" role="img" aria-label="A typical student's projected theory mark from December 2026 to June 2028: range about 28 marks wide today, narrowing to about 10 with planned checkpoints"></div>
+<p class="note">A typical student at the class's average level, on a real 80-mark theory paper. Grade lines are the exam board's June 2026 thresholds.</p>
+</div>
+<div><h3 style="margin-top:4px">What the range means</h3><p>The shaded area is where the mark could land with today's evidence alone. The orange bars show how tight the range should be at each planned checkpoint: the spring checkpoint, the Year 10 mock and two Year 11 mocks. No student sits an extra test for this; the checkpoints are already in the scheme of work.</p><p>That is also why projections stay with staff for now. A range 28 marks wide is not something to hand a fifteen-year-old as a grade.</p></div></div>
+<div class="shots">
+<figure class="shot"><img src="1-projected-grades.jpg" alt="Dashboard: projected theory grade table with our marking, the exam-board re-mark and the projected mark and range on a real paper, names blurred" loading="lazy"><figcaption>The projected theory grade table: our marking, the exam-board re-mark, and the projected real-paper mark with its range. Names blurred.</figcaption></figure>
+<figure class="shot"><img src="2-forecast-to-2028.jpg" alt="Dashboard: one forecast chart per student from December 2026 to June 2028 over grade bands, names blurred" loading="lazy"><figcaption>One forecast per student to June 2028, over the grade bands, with checkpoints as dotted lines. Names blurred.</figcaption></figure>
+<figure class="shot"><img src="3-world-and-narrowing.jpg" alt="Dashboard: each student placed on the worldwide ability curve with grade bands, and a chart of the June 2028 range narrowing from 28 to 10 marks" loading="lazy"><figcaption>Inside the dashboard: where each student sits against candidates worldwide, and how the range narrows. Names hidden.</figcaption></figure>
+<figure class="shot"><img src="4-method.jpg" alt="Dashboard: the seven-step method drawn as a flow, with the measured effects of simplified questions and recency underneath" loading="lazy"><figcaption>The method lives on the dashboard, beside the numbers it produces.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Who sees a projected grade, and who doesn't</h2>
+<p>A projection after one test can breed complacency in a student who sees an A* and blame in one who sees a C. So the rules were set before anything was shared.</p>
+<div class="rules">
+<div><b>Staff only, for now</b><p>Projections are for planning teaching. They stay out of reports, messages and parent calls until there is enough evidence behind them.</p></div>
+<div><b>Students get the next step</b><p>"Your explain answers need a reason: use because… so…". One or two moves each, from their own work.</p></div>
+<div><b>Parents get habits and help</b><p>Homework handed in, lessons missed and one thing to support at home: things a family can actually change.</p></div>
+<div><b>Ranges, not grades</b><p>When a projection is shared with colleagues, it is the range, with the reason it is wide.</p></div>
+<div><b>No targets yet</b><p>The school's GCSE teachers agreed it is too early to set targets. The dashboard leaves room for them later.</p></div>
+<div><b>Names off for anything public</b><p>The dashboard has a "Blur names" switch. Every screenshot here was taken with it on.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>What went wrong along the way</h2>
+<div class="oops">
+<div><b>The first answer was too generous</b><p>Five A grades and an A*. It took the teacher's pushback to make the method measure the bias in our own test instead of trusting it.</p></div>
+<div><b>One missing bracket broke everything</b><p>A small edit removed a bracket and the whole dashboard stopped loading. "The dashboard is broken now." Found and fixed in two minutes.</p></div>
+<div><b>Two students nearly became one</b><p>Two first names differed by a single letter. The report sheet listed both, which caught it before any numbers were merged.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Five things any teacher can take from this</h2>
+<ol style="padding-left:1.2em;margin:0;display:grid;gap:10px;max-width:60ch">
+<li><b>Tag questions by command word.</b> It separates "doesn't know it" from "can't explain it", and they need different teaching.</li>
+<li><b>Re-mark a sample to the exam board's rules.</b> Our marking was kinder than an examiner's by about 3 marks in 50.</li>
+<li><b>Expect your own test to flatter.</b> Simplified questions and freshly taught topics both inflated scores here, and both could be measured.</li>
+<li><b>Show the range, not the grade.</b> A wide range after one test is the truth. A precise grade is a guess dressed up.</li>
+<li><b>Keep projections with staff.</b> Give students the next step and families the habits.</li>
+</ol>
+</div>
+<div>
+<h2>How it was built</h2>
+<p>All in one evening, in conversation with Claude. The teacher wrote about twenty short messages; Claude read the class's photographed scripts, the school's learning platform, live lesson answers and the report drafts, analysed four real exam papers and five years of examiner reports, and built a live dashboard with four tabs, both Year 10 classes and the full method on the page.</p>
+<p>The boys' class sits the same test this week and drops straight in. Each checkpoint after that tightens the forecast without anyone sitting an extra test.</p>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Written by Kalid Nur with Claude. Student names and the school are left out on purpose, and every dashboard screenshot was taken with names blurred. Figures are for one class of six, so they describe this class, not schools in general. Exam-board figures: Cambridge IGCSE ICT (0417) June 2026 grade thresholds and results statistics, and principal examiner reports 2022 to 2026.</p>
+</div>
+</footer>
+
+<script>
+{
+const TL=[
+['Need an elite dashboard that merges their reports and the analysis.','Report drafts, test, live lesson answers and homework in one row per student.',0],
+['What is missing? What takes it to the next level?','Question types, a report checker, an actions list, one-page PDFs.',0],
+['How would we calculate target grades?','Three options laid out; "working at plus a step" chosen.',0],
+['Are we being too generous with the working at?','The first projection was pulled apart.',1],
+['I can’t run them through more assessments. Find a reliable method.','A seven-step plan, and "do all 7".',1],
+['Visualise the methodology, with projections to summer 2028.','Forecast charts, the worldwide curve, the narrowing range.',0],
+['I just want it to look as good as possible.','Tabs, one colour per student, a highlight picker.',0],
+['I’m wary of showing students and parents projected grades.','Projections became staff-only.',1],
+['Start adding the boys now.','A whole-year view, ready for their results.',0]];
+document.getElementById('tl').innerHTML=TL.map((t,i)=>`<li class="${t[2]?'turn':''}"><span class="dot">${i+1}</span><div><q>${t[0]}</q><small>${t[1]}</small></div></li>`).join('');
+const ST=[
+['Re-mark to the exam board’s standard','Every answer re-read with examiner rules: no credit for "faster" or "cheaper" without a reason; a health issue is not a safety risk.','Class average 42.7 → 39.8 of 50'],
+['Measure the real paper','Four real theory papers broken down by topic and command word.','Taught so far: 64% of a real paper'],
+['Rate what’s still to come','About 200 examiner verdicts across five years give each topic a worldwide difficulty.','Hardest ahead: applications, life cycle'],
+['Fit each student against the world','Each question matched to a real equivalent, so a student’s level is read against how everyone does.','Same scale for every student'],
+['Measure our own test’s bias','Simplified questions and freshly taught topics both scored higher. Both were measured and removed.','Two boosts taken out'],
+['Measure the uncertainty','Ranges come from how firmly the answers pin a level down, widened for untaught topics.','80% ranges, not single grades'],
+['Check against the world','Worldwide, 13% get A* and 35% A or better. The class sits well above that, and the page says so.','Read the range, not the grade']];
+document.getElementById('steps').innerHTML=ST.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="k">${s[2]}</span></div>`).join('');
+const bars=(id,rows,max,fmt,hot)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar ${r[0]===hot?'hot':''}"><span>${r[0]}</span><i style="width:${(100*r[1]/max).toFixed(1)}%"></i><span class="v">${fmt(r[1])}</span></div>`).join('')};
+bars('cw',[['Recall',89],['Describe',91],['Explain',76],['Discuss',88]],100,v=>v+'%','Explain');
+bars('world',[['Recall',.57],['Describe',.47],['Explain',.26],['Discuss',.27]],.6,v=>v.toFixed(2),'Explain');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const stair=document.getElementById('stair');
+const SD=[['Our marking',85.4,'42.7 of 50'],['Exam-board rules',79.6,'39.8 of 50'],['Real paper, projected',67.1,'about 54 of 80']];
+const drawStair=()=>{const W=stair.clientWidth,H=stair.clientHeight,m={l:34,r:8,t:26,b:46};const iw=W-m.l-m.r,ih=H-m.t-m.b;const y=v=>m.t+ih*(1-v/100);const bw=iw/SD.length;const A=51.25;
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;[0,25,50,75,100].forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end" fill="var(--mut)">${t}</text>`});
+ SD.forEach((d,i)=>{const x=m.l+i*bw+bw*.14,w=bw*.72;const last=i===SD.length-1;s+=`<rect x="${x}" y="${y(d[1])}" width="${w}" height="${y(0)-y(d[1])}" rx="4" fill="${last?'var(--org)':'var(--sky)'}"/><text x="${x+w/2}" y="${y(d[1])-8}" text-anchor="middle" fill="var(--ink)" style="font-weight:600;font-size:16px">${Math.round(d[1])}%</text><text x="${x+w/2}" y="${H-26}" text-anchor="middle" fill="var(--ink)">${W<460?['Ours','Board rules','Real paper'][i]:d[0]}</text><text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="var(--mut)">${W<460?d[2].replace('about ',''):d[2]}</text>`;if(i<SD.length-1){const nx=m.l+(i+1)*bw+bw*.14;s+=`<line x1="${x+w}" x2="${nx}" y1="${y(d[1])}" y2="${y(d[1])}" stroke="var(--mut)" stroke-dasharray="3 3"/>`}});
+ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(A)}" y2="${y(A)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>`;stair.innerHTML=s};
+const ro1=new ResizeObserver(drawStair);ro1.observe(stair);
+const cone=document.getElementById('cone');
+const drawCone=()=>{const W=cone.clientWidth,H=cone.clientHeight,m={l:34,r:56,t:14,b:30};const t0=Date.UTC(2026,11,7),tE=Date.UTC(2028,5,1),yrs=(tE-t0)/3.156e10;const x=t=>m.l+(W-m.l-m.r)*(t-t0)/(tE-t0);const y=v=>m.t+(H-m.t-m.b)*(1-(v-20)/60);const mid=53.7,h0=9.65,hE=13.85,b=(hE*hE-h0*h0)/yrs;
+ const cps=[[Date.UTC(2027,1,15),12],[Date.UTC(2027,4,3),10],[Date.UTC(2027,11,6),7],[Date.UTC(2028,2,6),5]];
+ const bands=[['A*',49,80],['A',41,49],['B',36,41],['C',32,36],['D',27,32],['E',20,27]];
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;bands.forEach(([g,lo,hi],i)=>{s+=`<rect x="${m.l}" y="${y(hi)}" width="${W-m.l-m.r}" height="${y(lo)-y(hi)}" fill="${i%2?'transparent':'var(--panel)'}"/>`;if(y(lo)-y(hi)>=14)s+=`<text x="${W-m.r+6}" y="${(y(lo)+y(hi))/2+4}" fill="var(--mut)">${g}</text>`});
+ const pts=[];for(let k=0;k<=36;k++){const t=t0+(tE-t0)*k/36;const hw=Math.sqrt(h0*h0+b*(t-t0)/3.156e10);pts.push([x(t),y(Math.min(80,mid+hw)),y(Math.max(20,mid-hw))])}
+ s+=`<path d="M${pts.map(p=>p[0]+','+p[1]).join('L')}L${pts.slice().reverse().map(p=>p[0]+','+p[2]).join('L')}Z" fill="var(--sky)" opacity=".28"/>`;
+ cps.forEach(([t,hw])=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${y(mid+hw)}" y2="${y(mid-hw)}" stroke="var(--org)" stroke-width="5" stroke-linecap="round"/>`});
+ s+=`<line x1="${x(t0)}" x2="${x(tE)}" y1="${y(mid)}" y2="${y(mid)}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ [20,40,60,80].forEach(v=>{s+=`<text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" fill="var(--mut)">${v}</text>`});[[Date.UTC(2027,0,1),'2027'],[Date.UTC(2028,0,1),'2028']].forEach(([t,l])=>{s+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle" fill="var(--mut)">${l}</text>`});
+ s+=`<text x="${x(cps[3][0])-8}" y="${y(mid-cps[3][1])+20}" text-anchor="end" fill="var(--org)" style="font-weight:600">with checkpoints</text><text x="${x(t0)+6}" y="${y(mid+h0)-8}" fill="var(--ink)">today's evidence alone</text></svg>`;cone.innerHTML=s};
+const ro2=new ResizeObserver(drawCone);ro2.observe(cone);
+}
+</script>
+</body></html>
